@@ -226,70 +226,52 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===========================
 
     const projectDetails = {
-        chassis: {
-            category: 'CAD & Structural FEA · SolidWorks + ANSYS',
-            title: 'All-Terrain Tubular Chassis & Suspension',
+        featured: {
+            category: 'Mechanical Engineering · Featured Project',
+            title: 'Engineering Project Title (Details Pending)',
             summary:
-                'Full 3D weldment design and structural finite element validation of an off-road space-frame roll cage engineered for stiffness, driver ergonomics, and rulebook compliance.',
+                'Detailed summary of your featured mechanical engineering project will appear here once provided.',
             objective:
-                'Minimize unsprung and frame mass while sustaining 4G front impact, 2.5G side impact, and rollover loads without plastic deformation.',
+                'Describe the engineering problem, design constraints, and target specifications.',
             outcome:
-                'Achieved 34.2 kg total frame weight (14% lighter than baseline), peak von Mises stress of 214 MPa against 460 MPa yield strength, and minimum Factor of Safety of 2.15.',
+                'Share key results, validation metrics, or final prototype outcomes once ready.',
             specs: [
-                { label: 'Material', value: 'AISI 4130' },
-                { label: 'Tube OD', value: '25.4 × 1.65 mm' },
-                { label: 'Min FOS', value: '2.15' }
-            ]
-        },
-        heatexchanger: {
-            category: 'Thermal Simulation · ANSYS Fluent',
-            title: 'Shell & Tube Heat Exchanger CFD Study',
-            summary:
-                'Conjugate heat transfer CFD investigation analyzing segmental baffle spacing and tube bundle arrangement for industrial water-to-oil cooling.',
-            objective:
-                'Identify the optimal baffle spacing that maximizes overall heat transfer rate without driving excessive shell-side pumping losses.',
-            outcome:
-                'Evaluated three baffle configurations (150 mm, 200 mm, 250 mm); the 200 mm spacing improved thermal effectiveness by 19% with acceptable pressure drop.',
-            specs: [
-                { label: 'Turbulence', value: 'k-ε Realizable' },
-                { label: 'Hot Inlet', value: '363 K' },
-                { label: 'Effectiveness', value: '+19%' }
-            ]
-        },
-        robotarm: {
-            category: 'Mechatronics & Fabrication · 3D Printing',
-            title: '4-DOF Desktop Robotic Pick-and-Place Arm',
-            summary:
-                'Low-cost articulated manipulator designed from scratch in Fusion 360 with GT2 timing-belt reduction and stepper closed-loop homing.',
-            objective:
-                'Build a rigid desktop arm capable of lifting 1.2 kg payloads across a 420 mm work envelope using accessible FDM-printed brackets and off-the-shelf hardware.',
-            outcome:
-                'Successfully fabricated and calibrated all 4 axes, reaching ±0.4 mm repeatability during continuous pick-and-place test cycles.',
-            specs: [
-                { label: 'Reach', value: '420 mm' },
-                { label: 'Payload', value: '1.2 kg' },
-                { label: 'Repeatability', value: '±0.4 mm' }
-            ]
-        },
-        bending: {
-            category: 'Tooling & Fixture Design · AutoCAD + SolidWorks',
-            title: 'Pneumatic Sheet-Metal V-Bending Fixture',
-            summary:
-                'Semi-automated benchtop pneumatic press fixture designed for repeatable 90° V-bending of 1.5 mm mild steel mounting brackets.',
-            objective:
-                'Replace manual vise bending to reduce operator fatigue, eliminate angle variation from springback, and speed up small-batch bracket production.',
-            outcome:
-                'Delivered full GD&T fabrication drawings for an 88° compensated die and 6-bar cylinder assembly, cutting cycle time to 3.2 seconds per part.',
-            specs: [
-                { label: 'Working Force', value: '4.8 kN' },
-                { label: 'Air Supply', value: '6 Bar' },
-                { label: 'Accuracy', value: '90° ±0.5°' }
+                { label: 'Tools', value: 'SolidWorks / ANSYS' },
+                { label: 'Status', value: 'Details Pending' }
             ]
         }
     };
 
     const modal = document.getElementById('projectModal');
     const modalClose = document.getElementById('modalClose');
+
+    function openDialog(dialogEl) {
+        if (typeof dialogEl.showModal === 'function') {
+            dialogEl.showModal();
+        } else {
+            dialogEl.setAttribute('open', '');
+        }
+    }
+
+    function closeDialog(dialogEl) {
+        if (typeof dialogEl.close === 'function') {
+            dialogEl.close();
+        } else {
+            dialogEl.removeAttribute('open');
+        }
+    }
+
+    function bindDialogClose(dialogEl, closeBtn) {
+        if (!dialogEl || !closeBtn) return;
+        closeBtn.addEventListener('click', function () {
+            closeDialog(dialogEl);
+        });
+        dialogEl.addEventListener('click', function (e) {
+            if (e.target === dialogEl) {
+                closeDialog(dialogEl);
+            }
+        });
+    }
 
     function openProjectModal(key) {
         const data = projectDetails[key];
@@ -313,38 +295,75 @@ document.addEventListener('DOMContentLoaded', function () {
             specsContainer.appendChild(li);
         });
 
-        if (typeof modal.showModal === 'function') {
-            modal.showModal();
-        } else {
-            modal.setAttribute('open', '');
-        }
+        openDialog(modal);
     }
 
-    document.querySelectorAll('[data-project]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            openProjectModal(btn.dataset.project);
-        });
+    document.addEventListener('click', function (e) {
+        const projectBtn = e.target.closest('[data-project]');
+        if (projectBtn) {
+            openProjectModal(projectBtn.dataset.project);
+            return;
+        }
+        const certBtn = e.target.closest('[data-cert]');
+        if (certBtn) {
+            openCertModal(certBtn.dataset.cert);
+        }
     });
 
-    if (modal && modalClose) {
-        modalClose.addEventListener('click', function () {
-            if (typeof modal.close === 'function') {
-                modal.close();
-            } else {
-                modal.removeAttribute('open');
-            }
-        });
+    bindDialogClose(modal, modalClose);
 
-        modal.addEventListener('click', function (e) {
-            if (e.target === modal) {
-                if (typeof modal.close === 'function') {
-                    modal.close();
-                } else {
-                    modal.removeAttribute('open');
-                }
-            }
-        });
+    // ===========================
+    // CERTIFICATE VIEWER MODAL
+    // ===========================
+
+    const certificateDetails = {
+        'cswa-design': {
+            issuer: 'Dassault Systèmes · Dec 20, 2026',
+            title: 'SOLIDWORKS Design Associate (CSWA)',
+            meta: 'Certificate ID: C-W9JZQT6UBG · Issued to Aryan Kumar Pal',
+            image: 'assets/certs/cswa-design-associate.png',
+            alt: 'SOLIDWORKS Design Associate (CSWA) certificate issued to Aryan Kumar Pal',
+            pdf: 'assets/certs/cswa-design-associate.pdf'
+        },
+        cswa: {
+            issuer: 'Dassault Systèmes · Dec 6, 2026',
+            title: 'SOLIDWORKS Additive Manufacturing Associate',
+            meta: 'Certificate ID: C-RNJEM2H54S · Issued to Aryan Kumar Pal',
+            image: 'assets/certs/cswa-additive-manufacturing.png',
+            alt: 'SOLIDWORKS Additive Manufacturing Associate certificate issued to Aryan Kumar Pal',
+            pdf: 'assets/certs/cswa-additive-manufacturing.pdf'
+        },
+        nptel: {
+            issuer: 'IIT Roorkee · Jul–Aug 2026',
+            title: 'NPTEL – Product Design and Development',
+            meta: 'Consolidated Score: 56% · Roll No: NPTEL26ME112S156100198',
+            image: 'assets/certs/nptel-product-design.png',
+            alt: 'NPTEL Product Design and Development certificate issued by IIT Roorkee to Aryan Kumar Pal',
+            pdf: 'assets/certs/nptel-product-design.pdf'
+        }
+    };
+
+    const certModal = document.getElementById('certModal');
+    const certModalClose = document.getElementById('certModalClose');
+
+    function openCertModal(key) {
+        const cert = certificateDetails[key];
+        if (!certModal || !cert) return;
+
+        document.getElementById('certModalIssuer').textContent = cert.issuer;
+        document.getElementById('certModalTitle').textContent = cert.title;
+        document.getElementById('certModalMeta').textContent = cert.meta;
+
+        const img = document.getElementById('certModalImage');
+        img.src = cert.image;
+        img.alt = cert.alt;
+
+        document.getElementById('certModalPdf').href = cert.pdf;
+
+        openDialog(certModal);
     }
+
+    bindDialogClose(certModal, certModalClose);
 
     // ===========================
     // CONTACT FORM
@@ -374,8 +393,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            const recipient = 'aryan.mech@example.com';
-            const body = `Hello Aryan,\n\n${message}\n\nRegards,\n${name}\n${email}`;
+            const recipient = 'aryankumarup1263@gmail.com';
+            const body = `Hello Aryan Pal,\n\n${message}\n\nRegards,\n${name}\n${email}`;
             window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             showFormStatus('Opening your email app…');
         });
