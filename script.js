@@ -227,17 +227,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const projectDetails = {
         featured: {
-            category: 'Mechanical Engineering · Featured Project',
-            title: 'Engineering Project Title (Details Pending)',
+            category: 'SolidWorks Assembly · Robotics & Mechanism',
+            title: 'Articulated Robotic Arm & Gripper Assembly',
+            image: 'assets/img/robotic-gripper-arm.png',
+            alt: 'SolidWorks assembly of articulated robotic arm with rotary yoke, wrist module, and dual-jaw gripper',
             summary:
-                'Detailed summary of your featured mechanical engineering project will appear here once provided.',
+                'Full 3D mechanical assembly modeled and mated in SolidWorks, combining an articulated manipulator arm with a compact dual-jaw gripper end-effector. Overall bounding envelope is 275 × 344 × 290 mm (MMGS/SI units).',
             objective:
-                'Describe the engineering problem, design constraints, and target specifications.',
+                'Design a modular articulated arm and gripper assembly with cleanly mated structural links, rotary joints, and a dedicated actuator housing for the paired gripper jaws.',
             outcome:
-                'Share key results, validation metrics, or final prototype outcomes once ready.',
+                'Sub-assemblies & parts modeled (8 unique parts, 9 instances): Base, Lower Link Arm, Upper Link Arm, Shoulder Drive Unit, Rotary Yoke, Wrist Module, Gripper Actuator, and Gripper Jaws (×2).',
             specs: [
-                { label: 'Tools', value: 'SolidWorks / ANSYS' },
-                { label: 'Status', value: 'Details Pending' }
+                { label: 'Software', value: 'SolidWorks' },
+                { label: 'Components', value: '8 parts / 9 instances' },
+                { label: 'Envelope', value: '275 × 344 × 290 mm' },
+                { label: 'Last Saved', value: 'Dec 20, 2026' }
             ]
         }
     };
@@ -276,6 +280,20 @@ document.addEventListener('DOMContentLoaded', function () {
     function openProjectModal(key) {
         const data = projectDetails[key];
         if (!modal || !data) return;
+
+        const modalMedia = document.getElementById('modalMedia');
+        const modalImage = document.getElementById('modalImage');
+        if (modalMedia && modalImage) {
+            if (data.image) {
+                modalImage.src = data.image;
+                modalImage.alt = data.alt || data.title;
+                modalMedia.hidden = false;
+            } else {
+                modalMedia.hidden = true;
+                modalImage.removeAttribute('src');
+                modalImage.alt = '';
+            }
+        }
 
         document.getElementById('modalCategory').textContent = data.category;
         document.getElementById('modalTitle').textContent = data.title;

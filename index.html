@@ -26,7 +26,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
 
     <!-- Enable scroll-reveal hiding only when JS is available -->
     <script>
@@ -341,8 +341,8 @@
             <p class="eyebrow"><span class="eyebrow-num">02</span> Projects</p>
             <h2 class="section-title" id="projects-title">Featured engineering work</h2>
             <p class="section-lead">
-              Project showcase ready for your build details and photo. Select the project to view the
-              engineering breakdown modal.
+              CAD assemblies and mechanical design builds. Select a project to view its component
+              list and engineering breakdown.
             </p>
           </header>
 
@@ -352,29 +352,36 @@
               <div class="project-media">
                 <div class="project-shot">
                   <div class="shot-bar">
-                    <span class="shot-code">PRJ-01 // FEATURED_PROJECT</span>
-                    <span class="shot-badge">Photo Pending</span>
+                    <span class="shot-code">PRJ-01 // GRIPPER_ARM.SLDASM</span>
+                    <span class="shot-badge">CAD Assembly</span>
                   </div>
-                  <div class="project-photo-slot">
-                    <i class="fas fa-camera" aria-hidden="true"></i>
-                    <span>Project photo placeholder (add image to assets/img/)</span>
-                  </div>
+                  <img
+                    class="project-photo"
+                    src="assets/img/robotic-gripper-arm.png"
+                    alt="SolidWorks assembly of articulated robotic arm with rotary yoke, wrist module, and dual-jaw gripper"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                  />
                 </div>
               </div>
               <div class="project-body">
-                <p class="project-kind">Mechanical Engineering · Featured Project</p>
-                <h3 class="project-title">Engineering Project Title (Details Pending)</h3>
+                <p class="project-kind">SolidWorks Assembly · Robotics &amp; Mechanism</p>
+                <h3 class="project-title">Articulated Robotic Arm &amp; Gripper Assembly</h3>
                 <p class="project-desc">
-                  Add a concise overview of your project—what mechanical problem it solves, the CAD/FEA
-                  tools used, and the final design outcome.
+                  Multi-part 3D SolidWorks assembly integrating a bolted mounting base, lower and upper
+                  link arms, shoulder drive unit, rotary yoke, wrist module, gripper actuator, and
+                  paired dual-jaw gripper end-effector.
                 </p>
                 <ul class="specs-row">
-                  <li><span>Tools</span><strong>SolidWorks / ANSYS</strong></li>
-                  <li><span>Status</span><strong>Details Pending</strong></li>
+                  <li><span>Tools</span><strong>SolidWorks</strong></li>
+                  <li><span>Components</span><strong>8 parts (9 instances)</strong></li>
+                  <li><span>Envelope</span><strong>275 × 344 × 290 mm</strong></li>
                 </ul>
                 <ul class="tags">
                   <li class="tag">SolidWorks</li>
-                  <li class="tag">Mechanical Design</li>
+                  <li class="tag">3D Assembly</li>
+                  <li class="tag">Robotic Gripper</li>
                 </ul>
                 <div class="project-links">
                   <button
@@ -772,6 +779,9 @@
         </button>
       </div>
       <div class="modal-body">
+        <div class="modal-media" id="modalMedia" hidden>
+          <img id="modalImage" src="" alt="" />
+        </div>
         <p class="modal-summary" id="modalSummary"></p>
         <div class="modal-grid">
           <div class="modal-box">
@@ -822,6 +832,6 @@
       <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>

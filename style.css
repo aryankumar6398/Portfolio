@@ -1233,12 +1233,19 @@ p {
     color: var(--accent);
 }
 
-.project-svg {
+.project-svg,
+.project-photo {
     display: block;
     width: 100%;
     height: auto;
     color: var(--text-muted);
     transition: transform 0.6s var(--ease);
+}
+
+.project-photo {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #f4f7fc;
 }
 
 .project-photo-slot {
@@ -1269,7 +1276,8 @@ p {
     color: var(--text-muted);
 }
 
-.project-card:hover .project-svg {
+.project-card:hover .project-svg,
+.project-card:hover .project-photo {
     transform: scale(1.03);
 }
 
@@ -1849,6 +1857,21 @@ a.contact-item-value:hover {
     background: rgba(5, 7, 11, 0.72);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+}
+
+.modal-media {
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #f4f7fc;
+}
+
+.modal-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
 }
 
 .cert-modal-frame {
